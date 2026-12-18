@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>示例插件</title>
+<style>
+  body { margin: 0; padding: 18px; font-family: ui-sans-serif, "Segoe UI", "Microsoft YaHei UI", sans-serif; font-size: 13px; background: #111318; color: #e6e8ee; }
+  h3 { margin: 0 0 12px; font-size: 15px; }
+  .row { display: flex; justify-content: space-between; padding: 8px 10px; border: 1px solid #23262f; border-radius: 9px; margin-bottom: 8px; background: #161922; }
+  .k { color: #848a9b; }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-all; color: #b6bac7; }
+</style>
+</head>
+<body>
+<h3>示例插件状态</h3>
+<div class="row"><span class="k">已接收消息</span><span id="seen">—</span></div>
+<div class="row"><span class="k">最近一条</span><pre id="last">—</pre></div>
+<script>
+  const token = (() => { try { return parent.sessionStorage.getItem('fl-token') || '' } catch { return '' } })()
+  fetch('/api/plugins/ext/frishluna-plugin-demo/stats', { headers: { 'x-fl-token': token } })
+    .then((r) => r.json())
+    .then((d) => { document.getElementById('seen').textContent = d.seen; document.getElementById('last').textContent = d.last || '—' })
+    .catch(() => { document.getElementById('seen').textContent = '读取失败' })
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "frishluna-plugin-demo",
+  "version": "1.0.0",
+  "description": "演示插件配置、消息监听与扩展接口",
+  "author": "FrishLuna",
+  "main": "index.mjs"
+}
